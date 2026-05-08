@@ -1,0 +1,144 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px 'Helvetica Neue'; color: #000000; color: rgba(0, 0, 0, 0.9); -webkit-text-stroke: rgba(0, 0, 0, 0.9)}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px 'Helvetica Neue'; color: #000000; color: rgba(0, 0, 0, 0.9); -webkit-text-stroke: rgba(0, 0, 0, 0.9); min-height: 16.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="pt"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;Pensamento Visual — Sara Gama&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script src="https://d3js.org/d3.v7.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1">*{margin:0;padding:0;box-sizing:border-box}</span></p>
+<p class="p1"><span class="s1">body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f1eb;overflow:hidden;color:#2c2c2c}</span></p>
+<p class="p1"><span class="s1">#container{width:100vw;height:100vh;position:relative}</span></p>
+<p class="p1"><span class="s1">#graph{width:100%;height:100%}</span></p>
+<p class="p1"><span class="s1">.node circle{stroke:#fff;stroke-width:2px;cursor:pointer;transition:all .3s}</span></p>
+<p class="p1"><span class="s1">.node:hover circle{stroke-width:3px;filter:drop-shadow(0 0 8px currentColor)}</span></p>
+<p class="p1"><span class="s1">.node text{font-size:11px;fill:#2c2c2c;text-anchor:middle;pointer-events:none;font-weight:500;text-shadow:0 1px 3px rgba(255,255,255,.9)}</span></p>
+<p class="p1"><span class="s1">.node .subtitle{font-size:9px;fill:#666;font-style:italic;text-anchor:middle;pointer-events:none}</span></p>
+<p class="p1"><span class="s1">.link{stroke-opacity:.5;stroke-width:1.5px;transition:all .3s}</span></p>
+<p class="p1"><span class="s1">.link:hover{stroke-opacity:.9;stroke-width:2.5px}</span></p>
+<p class="p1"><span class="s1">.link.influence{stroke-dasharray:5,5}</span></p>
+<p class="p1"><span class="s1">.link.critique{stroke-dasharray:10,5;stroke:#c0392b}</span></p>
+<p class="p1"><span class="s1">#sidebar{position:absolute;right:-380px;top:0;width:380px;height:100%;background:rgba(255,253,250,.97);border-left:1px solid rgba(0,0,0,.08);padding:28px;overflow-y:auto;transition:right .4s;z-index:1000}</span></p>
+<p class="p1"><span class="s1">#sidebar.active{right:0}</span></p>
+<p class="p1"><span class="s1">#sidebar h2{font-size:22px;margin-bottom:6px;color:#2c2c2c;font-family:Georgia,serif}</span></p>
+<p class="p1"><span class="s1">#sidebar .bar{width:40px;height:3px;border-radius:2px;margin-bottom:16px}</span></p>
+<p class="p1"><span class="s1">#sidebar h3{color:#888;margin:18px 0 8px;font-size:10px;text-transform:uppercase;letter-spacing:2px}</span></p>
+<p class="p1"><span class="s1">#sidebar p,#sidebar li{color:#444;line-height:1.6;margin-bottom:8px;font-size:12px}</span></p>
+<p class="p1"><span class="s1">#sidebar ul{list-style:none;padding:0}</span></p>
+<p class="p1"><span class="s1">#sidebar li{padding-left:14px;position:relative}</span></p>
+<p class="p1"><span class="s1">#sidebar li:before{content:"—";position:absolute;left:0;color:#aaa}</span></p>
+<p class="p1"><span class="s1">.close-btn{position:absolute;top:16px;right:16px;background:none;border:none;color:#999;font-size:24px;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%}</span></p>
+<p class="p1"><span class="s1">.close-btn:hover{background:rgba(0,0,0,.05);color:#2c2c2c}</span></p>
+<p class="p1"><span class="s1">#controls{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.92);padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,.06);z-index:100;font-size:11px;box-shadow:0 2px 12px rgba(0,0,0,.06)}</span></p>
+<p class="p1"><span class="s1">#controls h3{margin-bottom:12px;font-size:15px;font-family:Georgia,serif}</span></p>
+<p class="p1"><span class="s1">.legend-item{display:flex;align-items:center;margin:5px 0;cursor:pointer;padding:3px 6px;border-radius:4px;transition:all .2s}</span></p>
+<p class="p1"><span class="s1">.legend-item:hover{background:rgba(0,0,0,.03);transform:translateX(3px)}</span></p>
+<p class="p1"><span class="s1">.legend-color{width:12px;height:12px;border-radius:50%;margin-right:8px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.1)}</span></p>
+<p class="p1"><span class="s1">#tooltip{position:absolute;padding:8px 14px;background:rgba(44,44,44,.95);color:#f5f1eb;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .3s;font-size:11px;max-width:250px;z-index:1000;line-height:1.4}</span></p>
+<p class="p1"><span class="s1">.tag{display:inline-block;background:rgba(0,0,0,.05);padding:3px 8px;border-radius:12px;font-size:10px;margin:2px;color:#666;border:1px solid rgba(0,0,0,.06)}</span></p>
+<p class="p1"><span class="s1">button.zoom{background:#2c2c2c;border:none;color:#f5f1eb;padding:6px 12px;margin:3px 1px;border-radius:6px;cursor:pointer;font-size:11px}</span></p>
+<p class="p1"><span class="s1">button.zoom:hover{background:#1a1a1a}</span></p>
+<p class="p1"><span class="s1">.title-overlay{position:absolute;bottom:16px;left:16px;z-index:100;pointer-events:none;opacity:.7}</span></p>
+<p class="p1"><span class="s1">.title-overlay h1{font-family:Georgia,serif;font-size:16px;line-height:1.3}</span></p>
+<p class="p1"><span class="s1">.title-overlay p{font-size:10px;color:#999;margin-top:2px}</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;base target="_blank"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="container"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="graph"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="controls"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;h3&gt;Pensamento Visual&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="legend-item" onclick="filter('root')"&gt;&lt;div class="legend-color" style="background:#2c2c2c"&gt;&lt;/div&gt;Núcleo&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="legend-item" onclick="filter('problema')"&gt;&lt;div class="legend-color" style="background:#c0392b"&gt;&lt;/div&gt;Problema&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="legend-item" onclick="filter('teoria')"&gt;&lt;div class="legend-color" style="background:#2980b9"&gt;&lt;/div&gt;Teoria&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="legend-item" onclick="filter('discussao')"&gt;&lt;div class="legend-color" style="background:#27ae60"&gt;&lt;/div&gt;Discussão&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="legend-item" onclick="filter('conclusao')"&gt;&lt;div class="legend-color" style="background:#8e44ad"&gt;&lt;/div&gt;Conclusão&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div style="margin-top:10px"&gt;&lt;button class="zoom" onclick="reset()"&gt;Reset&lt;/button&gt;&lt;button class="zoom" onclick="pause()"&gt;Pause&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="sidebar"&gt;&lt;button class="close-btn" onclick="closeSB()"&gt;&amp;times;&lt;/button&gt;&lt;div id="sb-content"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="tooltip"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="title-overlay"&gt;&lt;h1&gt;Pensamento Visual e a&lt;br&gt;Fragmentação Teoria-Prática&lt;/h1&gt;&lt;p&gt;Arraste os nós | Clique para detalhes&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">var data={</span></p>
+<p class="p1"><span class="s1">nodes:[</span></p>
+<p class="p1"><span class="s1">{id:"center",label:"Pensamento Visual",sub:"Fragmentação teoria-prática",g:"root",r:38,desc:"Reflexão crítica sobre o ensino das Artes Visuais em Portugal. A separação entre aula-teoria e aula-prática como hierarquia epistemológica.",tags:["Educação Artística","Artes Visuais","Cognição Visual"]},</span></p>
+<p class="p1"><span class="s1">{id:"prob",label:"Problema",sub:"Aula-teoria vs prática",g:"problema",r:30,desc:"Dicotomia entre teoria e prática no ensino artístico português. Estrutura epistemológica que atravessa o sistema educativo.",tags:["Fragmentação","Currículo","Epistemologia"]},</span></p>
+<p class="p1"><span class="s1">{id:"frag",label:"Fragmentação Curricular",sub:"Dois mundos",g:"problema",r:22,desc:"Num momento o professor projeta imagens e conceitos. Noutro, os alunos desenham natureza-morta. Duas aulas, dois mundos.",tags:["3º Ciclo","Educação Visual"]},</span></p>
+<p class="p1"><span class="s1">{id:"hier",label:"Hierarquia",sub:"Visual subordinado",g:"problema",r:22,desc:"O pensamento visual continua subordinado ao verbal-lógico. A escola reproduz lógica fragmentada.",tags:["Perfil dos Alunos","DGE 2017"]},</span></p>
+<p class="p1"><span class="s1">{id:"mm",label:"Mind Map",sub:"Tecnologia de pensamento",g:"problema",r:20,desc:"Experiência pessoal de uma artista que recorre ao mind map como ferramenta intuitiva de pensamento visual.",tags:["Cognição Não-linear","Pensamento Radial"]},</span></p>
+<p class="p1"><span class="s1">{id:"perg",label:"Pergunta",sub:"Eixo orientador",g:"problema",r:18,desc:"De que modo o pensamento visual pode contribuir para repensar a fragmentação entre teoria e prática?",tags:["Investigação"],key:1},</span></p>
+<p class="p1"><span class="s1">{id:"teor",label:"Fundamentação Teórica",sub:"Base epistemológica",g:"teoria",r:30,desc:"Dicotomia teoria-prática como estrutura que estabelece hierarquias entre formas de pensamento.",tags:["Epistemologia","Currículo"]},</span></p>
+<p class="p1"><span class="s1">{id:"curr",label:"Currículo vs Organização",sub:"Contradição",g:"teoria",r:22,desc:"Currículo enfatiza criatividade, mas organização escolar reproduz fragmentação.",tags:["Compartimentos Estanques"]},</span></p>
+<p class="p1"><span class="s1">{id:"tri",label:"Proposta Triangular",sub:"Ana Mae Barbosa 2014",g:"teoria",r:24,desc:"Articula fazer artístico, leitura da obra e contextualização num processo integrado.",tags:["Fazer Artístico","Leitura","Contextualização"],quote:"Não dava para separar esses aspectos."},</span></p>
+<p class="p1"><span class="s1">{id:"arn",label:"Rudolf Arnheim",sub:"Visual Thinking 1969",g:"teoria",r:24,desc:"Percepção visual não é prelúdio do pensamento conceptual. É a forma mais genuína de cognição.",tags:["Cognição Visual","Percepção"],quote:"A visão é o meio primordial do pensamento."},</span></p>
+<p class="p1"><span class="s1">{id:"inst",label:"Instrumentalização",sub:"Visual como suporte",g:"teoria",r:20,desc:"Visual usado como recurso didático, mas raramente reconhecido como dimensão constitutiva do conhecimento.",tags:["Mind Map","Mapas Conceptuais"]},</span></p>
+<p class="p1"><span class="s1">{id:"disc",label:"Discussão Teórica",sub:"Cognição como prática",g:"discussao",r:30,desc:"Reconhecer o pensamento visual como forma legítima de cognição, além da presença instrumental.",tags:["Cognição","Corporalidade"]},</span></p>
+<p class="p1"><span class="s1">{id:"arn2",label:"Arnheim — Ver como Pensar",sub:"Visual Thinking",g:"discussao",r:22,desc:"O ato de ver é uma forma de pensar por si mesma. Ver envolve seleção, organização, comparação.",tags:["Seleção","Organização"],quote:"A imagem é o próprio pensamento."},</span></p>
+<p class="p1"><span class="s1">{id:"merl",label:"Merleau-Ponty",sub:"Fenomenologia 1945",g:"discussao",r:24,desc:"Percepção como experiência situada de um corpo próprio inserido no mundo. O gesto do desenho é modo de pensamento corporificado.",tags:["Corps Propre","Corporalidade"],quote:"O corpo é o veículo do ser no mundo."},</span></p>
+<p class="p1"><span class="s1">{id:"dew",label:"John Dewey",sub:"Art as Experience 1934",g:"discussao",r:24,desc:"Arte não é objeto isolado, mas resultado de experiência vivida. Perceção, ação e reflexão formam continuum.",tags:["Experiência","Continuum"],quote:"A arte não é o objeto, mas a experiência."},</span></p>
+<p class="p1"><span class="s1">{id:"frat",label:"Fratura Escolar",sub:"Ensina-se depois aplica-se",g:"discussao",r:22,desc:"Estrutura educativa segmenta conhecimento: primeiro explica-se, depois executa-se. Separação artificial.",tags:["Segmentação","Linearidade"]},</span></p>
+<p class="p1"><span class="s1">{id:"est",label:"Estatuto Epistemológico",sub:"Suporte vs autonomia",g:"discussao",r:20,desc:"Problema não é presença/ausência do visual, mas o estatuto atribuído: suporte, raramente linguagem autónoma.",tags:["Legitimidade","Autonomia"],key:1},</span></p>
+<p class="p1"><span class="s1">{id:"conc",label:"Considerações Finais",sub:"Problematização",g:"conclusao",r:30,desc:"Não como solução fechada, mas como problematização de contradições estruturais.",tags:["Irredutibilidade","Transformação"]},</span></p>
+<p class="p1"><span class="s1">{id:"cog",label:"Cognição Legítima",sub:"Síntese teórica",g:"conclusao",r:22,desc:"Articulação entre cognição visual, corporalidade e continuum experiencial. Pensamento visual como forma irredutível.",tags:["Síntese","Irredutibilidade"],key:1},</span></p>
+<p class="p1"><span class="s1">{id:"leg",label:"Desafio da Legibilidade",sub:"Como avaliar?",g:"conclusao",r:22,desc:"Se o pensamento visual é irredutível ao verbal, como se torna legível num contexto institucional linguístico?",tags:["Avaliação","Registo"]},</span></p>
+<p class="p1"><span class="s1">{id:"inv",label:"Inversão de Perspetiva",sub:"Objeto para modo",g:"conclusao",r:22,desc:"Professor deixa de ser avaliador-examinador e passa a testemunha-intérprete. Visual como modo de avaliar.",tags:["Testemunha","Inversão"],key:1},</span></p>
+<p class="p1"><span class="s1">{id:"cena",label:"Nova Cena",sub:"Fazer pensar criar",g:"conclusao",r:20,desc:"Alunos mapeando relações entre história da arte, experiência e exploração plástica num único momento indissociável.",tags:["Integração","Prática"]}</span></p>
+<p class="p1"><span class="s1">],</span></p>
+<p class="p1"><span class="s1">links:[</span></p>
+<p class="p1"><span class="s1">{source:"center",target:"prob",type:"main"},{source:"center",target:"teor",type:"main"},{source:"center",target:"disc",type:"main"},{source:"center",target:"conc",type:"main"},</span></p>
+<p class="p1"><span class="s1">{source:"prob",target:"frag",type:"main"},{source:"prob",target:"hier",type:"main"},{source:"prob",target:"mm",type:"main"},{source:"prob",target:"perg",type:"main"},</span></p>
+<p class="p1"><span class="s1">{source:"frag",target:"hier",type:"influence",desc:"Fragmentação reforça hierarquia"},{source:"mm",target:"perg",type:"connection",desc:"Experiência para questão"},</span></p>
+<p class="p1"><span class="s1">{source:"teor",target:"curr",type:"main"},{source:"teor",target:"tri",type:"main"},{source:"teor",target:"arn",type:"main"},{source:"teor",target:"inst",type:"main"},</span></p>
+<p class="p1"><span class="s1">{source:"curr",target:"tri",type:"critique",desc:"Proposta responde à fragmentação"},{source:"arn",target:"inst",type:"critique",desc:"Instrumentalização trai Arnheim"},{source:"tri",target:"arn",type:"influence",desc:"Integração metodológica"},</span></p>
+<p class="p1"><span class="s1">{source:"disc",target:"arn2",type:"main"},{source:"disc",target:"merl",type:"main"},{source:"disc",target:"dew",type:"main"},{source:"disc",target:"frat",type:"main"},{source:"disc",target:"est",type:"main"},</span></p>
+<p class="p1"><span class="s1">{source:"arn2",target:"merl",type:"influence",desc:"Ver como experiência corporificada"},{source:"merl",target:"dew",type:"influence",desc:"Corpo e experiência"},{source:"dew",target:"frat",type:"critique",desc:"Escola fragmenta continuum"},{source:"frat",target:"est",type:"connection",desc:"Fratura revela estatuto"},{source:"arn2",target:"est",type:"connection",desc:"Estatuto nega autonomia"},</span></p>
+<p class="p1"><span class="s1">{source:"conc",target:"cog",type:"main"},{source:"conc",target:"leg",type:"main"},{source:"conc",target:"inv",type:"main"},{source:"conc",target:"cena",type:"main"},</span></p>
+<p class="p1"><span class="s1">{source:"cog",target:"leg",type:"critique",desc:"Como avaliar irredutível?"},{source:"leg",target:"inv",type:"connection",desc:"Inversão como resposta"},{source:"inv",target:"cena",type:"connection",desc:"Nova prática"},</span></p>
+<p class="p1"><span class="s1">{source:"arn",target:"arn2",type:"connection",desc:"Teoria para discussão"},{source:"tri",target:"dew",type:"influence",desc:"Experiência integrada"},{source:"inst",target:"est",type:"connection",desc:"Mesmo problema"},{source:"hier",target:"est",type:"connection",desc:"Hierarquia subalterno"},{source:"merl",target:"cog",type:"influence",desc:"Corporalidade na síntese"},{source:"dew",target:"cena",type:"influence",desc:"Experiência como prática"},{source:"perg",target:"conc",type:"connection",desc:"Pergunta à problematização"}</span></p>
+<p class="p1"><span class="s1">]};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">var colors={root:"#2c2c2c",problema:"#c0392b",teoria:"#2980b9",discussao:"#27ae60",conclusao:"#8e44ad"};</span></p>
+<p class="p1"><span class="s1">var w=window.innerWidth,h=window.innerHeight;</span></p>
+<p class="p1"><span class="s1">var svg=d3.select("#graph").append("svg").attr("width",w).attr("height",h).call(d3.zoom().on("zoom",function(e){g.attr("transform",e.transform);}));</span></p>
+<p class="p1"><span class="s1">var g=svg.append("g");</span></p>
+<p class="p1"><span class="s1">var sim=d3.forceSimulation(data.nodes).force("link",d3.forceLink(data.links).id(function(d){return d.id;}).distance(function(d){return d.type==="main"?110:160;})).force("charge",d3.forceManyBody().strength(-500)).force("center",d3.forceCenter(w/2,h/2)).force("collision",d3.forceCollide().radius(function(d){return d.r+12;}));</span></p>
+<p class="p1"><span class="s1">var link=g.append("g").selectAll("line").data(data.links).enter().append("line").attr("class",function(d){return"link "+d.type;}).attr("stroke",function(d){if(d.type==="critique")return"#c0392b";if(d.type==="influence")return"#888";return"#bbb";});</span></p>
+<p class="p1"><span class="s1">var node=g.append("g").selectAll(".node").data(data.nodes).enter().append("g").attr("class","node").call(d3.drag().on("start",dragstart).on("drag",dragged).on("end",dragend));</span></p>
+<p class="p1"><span class="s1">node.append("circle").attr("r",function(d){return d.r;}).attr("fill",function(d){return colors[d.g];}).attr("fill-opacity",function(d){return d.key?.9:.85;});</span></p>
+<p class="p1"><span class="s1">node.append("text").attr("dy",function(d){return d.key?-5:-7;}).text(function(d){return d.label.split(" ")[0];});</span></p>
+<p class="p1"><span class="s1">node.append("text").attr("class","subtitle").attr("dy",function(d){return d.key?9:11;}).text(function(d){return d.sub?d.sub.split(",")[0]:"";});</span></p>
+<p class="p1"><span class="s1">node.on("click",function(e,d){show(d);}).on("mouseover",function(e,d){tip(e,d);}).on("mouseout",hidetip);</span></p>
+<p class="p1"><span class="s1">sim.on("tick",function(){link.attr("x1",function(d){return d.source.x;}).attr("y1",function(d){return d.source.y;}).attr("x2",function(d){return d.target.x;}).attr("y2",function(d){return d.target.y;});node.attr("transform",function(d){return"translate("+d.x+","+d.y+")";});});</span></p>
+<p class="p1"><span class="s1">function dragstart(e,d){if(!e.active)sim.alphaTarget(.3).restart();d.fx=d.x;d.fy=d.y;}function dragged(e,d){d.fx=e.x;d.fy=e.y;}function dragend(e,d){if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}</span></p>
+<p class="p1"><span class="s1">var tooltip=d3.select("#tooltip");</span></p>
+<p class="p1"><span class="s1">function tip(e,d){var c="&lt;strong&gt;"+d.label+"&lt;/strong&gt;";if(d.sub)c+="&lt;br&gt;&lt;span style='opacity:.7'&gt;"+d.sub+"&lt;/span&gt;";if(d.desc)c+="&lt;br&gt;&lt;br&gt;"+d.desc.substring(0,100)+"...";tooltip.html(c).style("left",(e.pageX+10)+"px").style("top",(e.pageY-10)+"px").style("opacity",1);}</span></p>
+<p class="p1"><span class="s1">function hidetip(){tooltip.style("opacity",0);}</span></p>
+<p class="p1"><span class="s1">function show(d){var sb=document.getElementById("sidebar");var c=document.getElementById("sb-content");var col=colors[d.g];var h="&lt;h2&gt;"+d.label+"&lt;/h2&gt;&lt;div class='bar' style='background:"+col+"'&gt;&lt;/div&gt;";if(d.sub)h+="&lt;p style='color:#888;font-style:italic;margin-bottom:16px;font-size:12px'&gt;"+d.sub+"&lt;/p&gt;";if(d.desc)h+="&lt;h3&gt;Descrição&lt;/h3&gt;&lt;p&gt;"+d.desc+"&lt;/p&gt;";if(d.quote)h+="&lt;div style='background:rgba(0,0,0,.03);border-left:3px solid "+col+";padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0;font-style:italic;color:#555'&gt;"+d.quote+"&lt;/div&gt;";if(d.tags){h+="&lt;h3&gt;Tags&lt;/h3&gt;";for(var i=0;i&lt;d.tags.length;i++)h+="&lt;span class='tag'&gt;"+d.tags[i]+"&lt;/span&gt;";h+="&lt;br&gt;&lt;br&gt;";}var con=data.links.filter(function(l){return l.source.id===d.id||l.target.id===d.id;});if(con.length){h+="&lt;h3&gt;Relações&lt;/h3&gt;&lt;ul&gt;";for(var j=0;j&lt;con.length;j++){var cn=con[j];var src=cn.source.id===d.id;var o=src?cn.target:cn.source;var tl=cn.type==="influence"?"→":cn.type==="critique"?"⚡":cn.type==="connection"?"⟷":"—";h+="&lt;li&gt;"+tl+" &lt;strong&gt;"+o.label+"&lt;/strong&gt;"+(cn.desc?" &lt;em style='color:#888'&gt;("+cn.desc+")&lt;/em&gt;":"")+"&lt;/li&gt;";}h+="&lt;/ul&gt;";}c.innerHTML=h;sb.classList.add("active");}</span></p>
+<p class="p1"><span class="s1">function closeSB(){document.getElementById("sidebar").classList.remove("active");}</span></p>
+<p class="p1"><span class="s1">function reset(){svg.transition().duration(750).call(d3.zoom().transform,d3.zoomIdentity);}</span></p>
+<p class="p1"><span class="s1">var running=1;function pause(){running=!running;if(running){sim.alpha(1).restart();}else{sim.stop();}}</span></p>
+<p class="p1"><span class="s1">function filter(gn){node.style("opacity",function(d){return d.g===gn||d.id==="center"?1:.12;});link.style("opacity",function(d){var sm=d.source.g===gn||d.source.id==="center";var tm=d.target.g===gn||d.target.id==="center";return sm&amp;&amp;tm?.7:.05;});setTimeout(function(){node.style("opacity",1);link.style("opacity",function(d){return d.type==="main"?.6:.4;});},3000);}</span></p>
+<p class="p1"><span class="s1">setInterval(function(){if(!running)return;node.filter(function(d){return d.key;}).selectAll("circle").transition().duration(1200).attr("r",function(d){return d.r*1.08;}).transition().duration(1200).attr("r",function(d){return d.r;});},2400);</span></p>
+<p class="p1"><span class="s1">window.addEventListener("resize",function(){var nw=window.innerWidth,nh=window.innerHeight;svg.attr("width",nw).attr("height",nh);sim.force("center",d3.forceCenter(nw/2,nh/2));sim.alpha(.3).restart();});</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
